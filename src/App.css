@@ -1,0 +1,1787 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Amiri:wght@400;700&display=swap');
+
+/* COLOUR PALETTE */
+
+:root {
+  --maroon: #542B35;
+  --maroon-light: #713F49;
+  --beige: #D8C8B2;
+  --cream: #F5F0E8;
+  --white: #FFFFFF;
+  --gold: #A38B70;
+  --brown: #49353A;
+  --muted: #897A75;
+}
+
+/* GLOBAL STYLING */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+.website {
+  width: 100%;
+  overflow: hidden;
+}
+
+.invitation {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--cream);
+  background-image: url("./assets/ivory-damask.svg");
+  background-size: 220px 220px;
+}
+
+.opening::before,
+.invitation::before {
+  content: "";
+  position: absolute;
+  z-index: 20;
+  inset: 24px 20px;
+  border: 1px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 253, 248, 0.62),
+    inset 0 0 0 5px rgba(168, 139, 103, 0.48);
+  pointer-events: none;
+}
+
+.floral-corner {
+  width: 220px;
+  height: 220px;
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.floral-corner .floral-stem,
+.floral-corner .leaf-vein {
+  fill: none;
+  stroke: #927656;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+}
+
+.floral-corner .floral-leaf {
+  fill: #d3c3a7;
+  fill-opacity: 1;
+  stroke: #aa9473;
+  stroke-width: 0.9;
+}
+
+.floral-bloom .petal {
+  stroke-width: 1.15;
+  fill-opacity: 1;
+}
+
+.floral-bloom-wine .petal {
+  fill: #581b2d;
+  stroke: #3f1020;
+}
+
+.floral-bloom-wine .petal-alt {
+  fill: #773044;
+}
+
+.floral-bloom-blush .petal {
+  fill: #ede5d8;
+  stroke: #c8b596;
+}
+
+.floral-bloom-mauve .petal {
+  fill: #d8c7aa;
+  stroke: #ae9875;
+}
+
+.floral-bloom .petal-vein {
+  fill: none;
+  stroke: #c49c71;
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 1;
+}
+
+.floral-bloom-blush .petal-vein {
+  stroke: #b29b79;
+}
+
+.floral-bloom .inner-petals .petal {
+  fill: #8a354a;
+  stroke-width: 1;
+}
+
+.floral-bloom-blush .inner-petals .petal {
+  fill: #d8c6a9;
+}
+
+.floral-bloom .flower-center {
+  fill: #c5a16c;
+  stroke: #8a6943;
+  stroke-width: 1.2;
+}
+
+.floral-bloom .seed {
+  fill: #fff3d4;
+}
+
+.floral-bloom .seed-center {
+  fill: #fff4d8;
+}
+
+.floral-buds {
+  fill: #d8c7aa;
+  stroke: #a98e69;
+  stroke-width: 0.9;
+}
+
+.floral-gold {
+  filter: none;
+}
+
+.floral-sage {
+  filter: none;
+}
+
+.floral-cream {
+  filter: none;
+}
+
+.floral-cream .floral-stem,
+.floral-cream .leaf-vein {
+  stroke: #e6d8bd;
+}
+
+.floral-cream .floral-leaf {
+  fill: #e5d7bd;
+  stroke: #d4c19e;
+}
+
+.floral-cream .floral-bloom-wine .petal {
+  fill: #e9dfcb;
+  stroke: #d4c19e;
+}
+
+.floral-cream .floral-bloom-wine .petal-alt {
+  fill: #d8c7aa;
+}
+
+.floral-cream .floral-bloom-wine .inner-petals .petal {
+  fill: #c4a982;
+}
+
+.floral-reverse {
+  transform: scaleX(-1);
+}
+
+.floral-emblem {
+  display: block;
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+}
+
+/* OPENING COVER */
+
+.opening {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  background-color: var(--cream);
+  background-image: url("./assets/ivory-damask.svg");
+  background-size: 220px 220px;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 90px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: transparent;
+  animation: fadeIn 1.5s ease;
+}
+
+.envelope-floral {
+  width: 220px;
+  height: 220px;
+  z-index: 1;
+  opacity: 1;
+}
+
+.envelope-floral-top {
+  top: -108px;
+  right: -92px;
+  left: auto;
+}
+
+.envelope-floral-bottom {
+  width: 250px;
+  height: 250px;
+  bottom: -126px;
+  left: -104px;
+  right: auto;
+}
+
+.envelope > :not(.floral-corner) {
+  z-index: 2;
+}
+
+.bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  color: var(--maroon);
+  margin-bottom: 30px;
+}
+
+.small-heading {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+
+.initials {
+  font-family: 'Playfair Display', serif;
+  font-size: 90px;
+  font-weight: 400;
+  color: var(--maroon);
+  margin: 25px 0 5px;
+}
+
+.opening-names {
+  font-size: 23px;
+  color: var(--brown);
+}
+
+.opening-names span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.gold-line {
+  width: 75px;
+  height: 1px;
+  background: var(--gold);
+  margin: 28px auto;
+}
+
+.opening-message {
+  font-size: 19px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.open-button {
+  margin-top: 35px;
+  padding: 14px 32px;
+  border: 1px solid var(--maroon);
+  background: transparent;
+  color: var(--maroon);
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.open-button:hover {
+  background: var(--maroon);
+  color: var(--cream);
+}
+
+.open-button span {
+  color: var(--gold);
+  margin-left: 8px;
+}
+
+.tap-text {
+  margin-top: 20px;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 15px;
+}
+
+/* HERO SECTION */
+
+.hero {
+  position: relative;
+  min-height: 750px;
+  padding: 100px 20px;
+  background: transparent;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.hero-floral {
+  width: 230px;
+  height: 230px;
+  top: 25px;
+  opacity: 1;
+}
+
+.hero-floral-left {
+  left: -58px;
+}
+
+.hero-floral-right {
+  right: -58px;
+  left: auto;
+}
+
+.hero > :not(.floral-corner) {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-ornament {
+  font-size: 48px;
+  color: var(--gold);
+  margin-bottom: 30px;
+}
+
+.hero .bismillah {
+  margin-bottom: 30px;
+}
+
+.arabic-names {
+  font-family: 'Amiri', serif;
+  font-size: 38px;
+  color: var(--maroon);
+  margin: 35px 0 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(50px, 9vw, 85px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--maroon);
+}
+
+.hero h1 span {
+  color: var(--gold);
+  font-style: italic;
+  margin: 0 12px;
+}
+
+.hero-description {
+  max-width: 450px;
+  margin-top: 15px;
+  font-size: 21px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.reception-heading {
+  margin-top: 35px;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: var(--gold);
+}
+
+.hero-date {
+  margin-top: 25px;
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  color: var(--maroon);
+}
+
+.hero-day {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--gold);
+}
+
+.bottom-ornament {
+  margin-top: 45px;
+}
+
+.bottom-ornament .floral-emblem {
+  width: 42px;
+  height: 42px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.section h2 {
+  margin-top: 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 400;
+  color: var(--maroon);
+}
+
+/* FAMILY SECTION */
+
+.families {
+  position: relative;
+  background: rgba(255, 253, 249, 0.72);
+}
+
+.section-floral {
+  width: 150px;
+  height: 150px;
+  bottom: -18px;
+  opacity: 1;
+}
+
+.section-floral-left {
+  left: -28px;
+}
+
+.section-floral-right {
+  right: -28px;
+  left: auto;
+}
+
+.families > :not(.floral-corner) {
+  position: relative;
+  z-index: 2;
+}
+
+.family-grid {
+  max-width: 750px;
+  margin: 60px auto 0;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.family-card {
+  padding: 20px;
+}
+
+.family-label {
+  margin-bottom: 20px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.family-card h3 {
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--maroon);
+}
+
+.family-divider {
+  display: grid;
+  place-items: center;
+}
+
+.family-divider .floral-emblem {
+  width: 44px;
+  height: 44px;
+}
+
+/* SAVE THE DATE */
+
+.date-section {
+  position: relative;
+  background: var(--maroon);
+}
+
+.date-section .small-heading,
+.date-section .botanical-divider,
+.date-section .date-month,
+.date-section .date-day,
+.date-section .date-description {
+  color: var(--beige);
+}
+
+.date-section h2,
+.date-section .date-number {
+  color: var(--white);
+}
+
+.date-section .botanical-divider span,
+.date-section .gold-line {
+  background: var(--beige);
+}
+
+.date-floral,
+.details-floral {
+  width: 190px;
+  height: 190px;
+  top: 8px;
+  opacity: 1;
+}
+
+.date-floral-left,
+.details-floral-left {
+  left: -48px;
+}
+
+.date-floral-right,
+.details-floral-right {
+  right: -48px;
+  left: auto;
+}
+
+.date-section > :not(.floral-corner),
+.details > :not(.floral-corner) {
+  position: relative;
+  z-index: 2;
+}
+
+.botanical-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  color: var(--gold);
+}
+
+.botanical-divider span {
+  width: 44px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.65;
+}
+
+.botanical-divider b {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  transform: rotate(-12deg);
+}
+
+.date-number {
+  margin-top: 45px;
+  font-family: 'Playfair Display', serif;
+  font-size: 150px;
+  line-height: 1;
+  color: var(--maroon);
+}
+
+.date-month {
+  margin-top: 15px;
+  font-size: 17px;
+  letter-spacing: 5px;
+  color: var(--maroon);
+}
+
+.date-day {
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--maroon-light);
+}
+
+.date-description {
+  font-size: 21px;
+  line-height: 1.7;
+  font-style: italic;
+  color: var(--brown);
+}
+
+/* EVENT DETAILS */
+
+.details {
+  position: relative;
+  background: rgba(255, 253, 249, 0.86);
+}
+
+.details-floral {
+  opacity: 1;
+}
+
+.floral-crown {
+  width: 52px;
+  height: 52px;
+  margin: -12px auto 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--beige);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.44);
+}
+
+.floral-crown .floral-emblem {
+  width: 38px;
+  height: 38px;
+}
+
+.details-container {
+  max-width: 650px;
+  margin: 40px auto 0;
+}
+
+.detail-card {
+  padding: 30px 15px;
+  border-bottom: 1px solid var(--beige);
+}
+
+.detail-icon {
+  font-size: 30px;
+  color: var(--gold);
+}
+
+.detail-label {
+  margin: 15px 0;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.detail-card h3 {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--maroon);
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+  position: relative;
+  background: rgba(221, 206, 179, 0.72);
+}
+
+.countdown-floral {
+  width: 180px;
+  height: 180px;
+  bottom: -30px;
+  opacity: 1;
+}
+
+.countdown-floral-left {
+  left: -42px;
+}
+
+.countdown-floral-right {
+  right: -42px;
+  left: auto;
+}
+
+.countdown-section > :not(.floral-corner) {
+  position: relative;
+  z-index: 2;
+}
+
+.countdown-description {
+  margin-top: 15px;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--brown);
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 55px;
+}
+
+.count-box {
+  width: 110px;
+  padding: 25px 10px;
+  border: 1px solid var(--gold);
+  background: rgba(251, 246, 241, 0.76);
+}
+
+.count-box span {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  color: var(--maroon);
+}
+
+.count-box p {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+
+/* FOOTER */
+
+.footer {
+  position: relative;
+  padding: 100px 20px;
+  background: var(--maroon);
+  color: var(--white);
+  text-align: center;
+}
+
+.footer-floral {
+  width: 250px;
+  height: 250px;
+  bottom: -38px;
+  opacity: 1;
+}
+
+.footer-floral-left {
+  left: -48px;
+}
+
+.footer-floral-right {
+  right: -48px;
+  left: auto;
+}
+
+.footer > :not(.floral-corner) {
+  position: relative;
+  z-index: 2;
+}
+
+.footer h2 {
+  margin-top: 25px;
+  font-family: 'Playfair Display', serif;
+  font-size: 90px;
+  font-weight: 400;
+  color: var(--beige);
+}
+
+.footer-description {
+  max-width: 400px;
+  margin: 25px auto;
+  font-size: 21px;
+  line-height: 1.7;
+  color: var(--white);
+}
+
+.footer .gold-line {
+  background: var(--gold);
+}
+
+.dua {
+  max-width: 650px;
+  margin: auto;
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  line-height: 2;
+  color: var(--beige);
+}
+
+.footer-date {
+  margin-top: 35px;
+  font-size: 14px;
+  letter-spacing: 5px;
+  color: var(--beige);
+}
+
+.copyright {
+  margin-top: 70px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--beige);
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+  .envelope {
+    min-height: 100vh;
+    padding: 85px 15px;
+  }
+
+  .initials {
+    font-size: 70px;
+  }
+
+  .opening-names {
+    font-size: 20px;
+  }
+
+  .envelope-floral {
+    width: 150px;
+    height: 150px;
+  }
+
+  .envelope-floral-top {
+    top: -68px;
+    right: -58px;
+  }
+
+  .envelope-floral-bottom {
+    width: 165px;
+    height: 165px;
+    bottom: -88px;
+    left: -64px;
+  }
+
+  .hero {
+    min-height: 700px;
+    padding: 80px 18px;
+  }
+
+  .arabic-names {
+    font-size: 30px;
+  }
+
+  .hero-floral {
+    width: 155px;
+    height: 155px;
+    top: 10px;
+  }
+
+  .hero-floral-left {
+    left: -70px;
+  }
+
+  .hero-floral-right {
+    right: -70px;
+  }
+
+  .date-floral,
+  .details-floral {
+    width: 140px;
+    height: 140px;
+    top: 10px;
+  }
+
+  .date-floral-left,
+  .details-floral-left {
+    left: -55px;
+  }
+
+  .date-floral-right,
+  .details-floral-right {
+    right: -55px;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .family-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .family-divider {
+    margin: 0 auto;
+  }
+
+  .date-number {
+    font-size: 115px;
+  }
+
+  .countdown {
+    gap: 10px;
+  }
+
+  .count-box {
+    width: 85px;
+    padding: 20px 5px;
+  }
+
+  .count-box span {
+    font-size: 30px;
+  }
+
+  .section {
+    padding: 75px 18px;
+  }
+
+  .footer {
+    padding: 80px 20px;
+  }
+
+  .footer h2 {
+    font-size: 70px;
+  }
+
+  .dua {
+    font-size: 23px;
+  }
+}
+/* MAIN INVITATION ENTRANCE */
+
+.invitation {
+  animation: invitationReveal 1.2s ease both;
+}
+
+@keyframes invitationReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* FAMILY SECTION POLISH */
+
+.families {
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.family-grid {
+  max-width: 850px;
+  gap: 30px;
+}
+
+.family-card {
+  padding: 35px 20px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--beige);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.family-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(84, 43, 53, 0.08);
+}
+
+.family-label {
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.family-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  line-height: 1.7;
+}
+
+.family-divider {
+  position: relative;
+  z-index: 3;
+}
+
+@media (max-width: 600px) {
+  .family-grid {
+    gap: 20px;
+  }
+
+  .family-card {
+    padding: 28px 15px;
+  }
+}
+/* HERO SECTION TYPOGRAPHY */
+
+.hero {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 78px);
+  line-height: 1.35;
+  letter-spacing: -1px;
+}
+
+.hero h1 span {
+  display: inline-block;
+  padding: 0 12px;
+  font-weight: 400;
+}
+
+.arabic-names {
+  font-size: 42px;
+  line-height: 1.8;
+}
+
+.hero-description {
+  max-width: 480px;
+  margin: 25px auto 0;
+  line-height: 1.9;
+}
+
+.reception-heading {
+  letter-spacing: 4px;
+  margin-top: 40px;
+}
+
+.hero-date {
+  font-size: 38px;
+  letter-spacing: 2px;
+}
+
+.hero-day {
+  letter-spacing: 5px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 90px 18px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .arabic-names {
+    font-size: 32px;
+  }
+
+  .hero-description {
+    font-size: 18px;
+  }
+
+  .hero-date {
+    font-size: 30px;
+  }
+}
+
+/* EVENT DETAILS - ELEGANT DESIGN */
+
+.details {
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.details-container {
+  max-width: 680px;
+  margin: 45px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.detail-card {
+  padding: 35px 18px;
+  border: 1px solid var(--beige);
+  border-bottom: 1px solid var(--beige);
+  background: rgba(255, 255, 255, 0.7);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.detail-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(84, 43, 53, 0.08);
+}
+
+.detail-icon {
+  font-size: 27px;
+  color: var(--gold);
+}
+
+.detail-label {
+  margin: 15px 0;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.detail-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--maroon);
+}
+
+@media (max-width: 600px) {
+  .details-container {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .detail-card {
+    padding: 28px 15px;
+  }
+}
+/* COUNTDOWN SECTION */
+
+.countdown-section {
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.countdown-description {
+  margin-top: 18px;
+  line-height: 1.8;
+}
+
+.countdown {
+  max-width: 520px;
+  margin: 50px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.count-box {
+  width: auto;
+  padding: 25px 8px;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px solid var(--gold);
+  transition: transform 0.3s ease;
+}
+
+.count-box:hover {
+  transform: translateY(-5px);
+}
+
+.count-box span {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  color: var(--maroon);
+}
+
+.count-box p {
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .countdown {
+    max-width: 300px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .count-box {
+    padding: 20px 8px;
+  }
+}
+/* FOOTER POLISH */
+
+.footer {
+  padding: 90px 20px 45px;
+  background: var(--maroon);
+  color: var(--cream);
+  text-align: center;
+}
+
+.footer h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+
+.footer p {
+  max-width: 500px;
+  margin: 12px auto;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.8;
+  color: var(--beige);
+}
+
+.footer .footer-divider {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  margin: 30px auto;
+}
+
+.footer small {
+  display: block;
+  margin-top: 35px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--beige);
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 70px 18px 35px;
+  }
+}
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+  .hero {
+    padding: 80px 20px;
+  }
+
+  .families {
+    padding: 75px 20px;
+  }
+
+  .family-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details {
+    padding: 75px 20px;
+  }
+
+  .countdown-section {
+    padding: 75px 20px;
+  }
+
+  .footer {
+    padding: 65px 20px 35px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .arabic-names {
+    font-size: 29px;
+  }
+
+  .hero-date {
+    font-size: 27px;
+  }
+
+  .family-card h3 {
+    font-size: 23px;
+  }
+
+  .detail-card h3 {
+    font-size: 19px;
+  }
+
+  .footer h2 {
+    font-size: 30px;
+  }
+
+}
+
+/* RSVP SECTION */
+
+.rsvp-section {
+  position: relative;
+  padding: 110px 20px;
+  text-align: center;
+  background: var(--cream);
+  border-top: 1px solid var(--beige);
+  border-bottom: 1px solid var(--beige);
+}
+
+.rsvp-section h2 {
+  margin: 20px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 400;
+  color: var(--maroon);
+}
+
+.rsvp-description {
+  max-width: 520px;
+  margin: 0 auto 40px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.8;
+  color: var(--brown);
+}
+
+.rsvp-form {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 40px;
+  background: var(--white);
+  border: 1px solid var(--beige);
+}
+
+.rsvp-form input,
+.rsvp-form textarea {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--beige);
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  outline: none;
+}
+
+.rsvp-form input:focus,
+.rsvp-form textarea:focus {
+  border-color: var(--gold);
+}
+
+.rsvp-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.rsvp-form button {
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid var(--maroon);
+  background: var(--maroon);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rsvp-form button:hover {
+  background: var(--maroon-light);
+}
+
+.rsvp-divider {
+  width: 60px;
+  height: 1px;
+  margin: 35px auto;
+  background: var(--gold);
+}
+
+.rsvp-form h3 {
+  margin-bottom: 22px;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--maroon);
+}
+
+@media (max-width: 600px) {
+  .rsvp-section {
+    padding: 75px 18px;
+  }
+
+  .rsvp-form {
+    padding: 25px 18px;
+  }
+
+  .rsvp-description {
+    font-size: 19px;
+  }
+}
+
+/* RSVP REVEAL ANIMATION */
+
+.rsvp-section {
+  animation: rsvpReveal 1s ease both;
+}
+
+@keyframes rsvpReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rsvp-form {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rsvp-form:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(84, 43, 53, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-section {
+    animation: none;
+  }
+}
+.back-to-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--maroon);
+  color: var(--cream);
+  font-size: 25px;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+.back-to-top:hover {
+  background: var(--maroon-light);
+  transform: translateY(-4px);
+}
+
+.music-button {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--maroon);
+  color: var(--cream);
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.music-button:hover {
+  background: var(--maroon-light);
+  transform: scale(1.08);
+}
+.music-button {
+  position: fixed !important;
+  bottom: 25px !important;
+  left: 25px !important;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #A38B70;
+  border-radius: 50%;
+  background: #542B35;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  z-index: 99999;
+  display: block !important;
+}
+
+/* ================================
+   FLOWER INTRO
+================================ */
+
+.flower-intro {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  padding: 35px 20px;
+  background:
+    radial-gradient(ellipse at center, #fffdf8 0%, #f5f0e8 65%, #e8ddca 100%);
+  color: #542b35;
+}
+
+.flower-intro::before,
+.flower-intro::after {
+  content: "✧";
+  position: absolute;
+  color: #a38b70;
+  font-size: 24px;
+  animation: introSparkle 3s ease-in-out infinite;
+}
+
+.flower-intro::before {
+  top: 18%;
+  left: 16%;
+}
+
+.flower-intro::after {
+  bottom: 19%;
+  right: 17%;
+  animation-delay: 1.5s;
+}
+
+.flower-intro-content {
+  text-align: center;
+  width: 100%;
+  max-width: 550px;
+  animation: introAppear 1.2s ease both;
+}
+
+.flower-intro-top {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #897a75;
+  margin-bottom: 5px;
+}
+
+.opening-flower {
+  width: min(330px, 78vw);
+  margin: 0 auto;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.opening-flower-svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.opening-petal {
+  transform-box: view-box;
+  transform-origin: 150px 150px;
+  animation: flowerPetalOpen 2.8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.opening-inner-petal {
+  transform-box: view-box;
+  transform-origin: 150px 150px;
+  animation: flowerInnerOpen 2.5s 0.7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.flower-welcome {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #897a75;
+  margin-top: 0;
+  opacity: 0;
+  animation: introTextAppear 1s 2.2s ease forwards;
+}
+
+.flower-intro-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(38px, 7vw, 58px);
+  line-height: 1.05;
+  font-weight: 500;
+  margin: 12px 0;
+  opacity: 0;
+  animation: introTextAppear 1s 2.5s ease forwards;
+}
+
+.flower-intro-line {
+  height: 1px;
+  width: 75px;
+  background: #a38b70;
+  margin: 18px auto;
+  transform: scaleX(0);
+  animation: introLineAppear 1s 2.8s ease forwards;
+}
+
+.flower-intro-names {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: introTextAppear 1s 3s ease forwards;
+}
+
+.flower-continue {
+  margin-top: 30px;
+  padding: 13px 32px;
+  border: 1px solid #a38b70;
+  background: #542b35;
+  color: #fffaf3;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background .3s ease, transform .3s ease;
+  opacity: 0;
+  animation: introTextAppear 1s 3.3s ease forwards;
+}
+
+.flower-continue:hover {
+  background: #713f49;
+  transform: translateY(-3px);
+}
+
+.flower-continue span {
+  margin-left: 10px;
+}
+
+.flower-intro-date {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #897a75;
+  margin-top: 25px;
+  opacity: 0;
+  animation: introTextAppear 1s 3.5s ease forwards;
+}
+
+/* FLOWER ANIMATIONS */
+
+@keyframes flowerPetalOpen {
+  0% {
+    opacity: 0;
+    transform: scale(.08) rotate(-12deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes flowerInnerOpen {
+  0% {
+    opacity: 0;
+    transform: scale(.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introTextAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introLineAppear {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes introSparkle {
+  0%, 100% {
+    opacity: .25;
+    transform: scale(.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(45deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .flower-intro-top {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .opening-flower {
+    width: min(280px, 75vw);
+  }
+
+  .flower-intro-names {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-intro *,
+  .flower-intro::before,
+  .flower-intro::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+/* FLOWER INTRO TRANSITION */
+
+.flower-intro {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.flower-intro-leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+/* RSVP BUTTONS */
+
+.rsvp-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.rsvp-button {
+  display: inline-block;
+  padding: 15px 32px;
+  background: #542B35;
+  color: #F5F0E8;
+  border: 1px solid #542B35;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.rsvp-button:hover {
+  background: transparent;
+  color: #542B35;
+}
+
+.rsvp-wishes {
+  background: transparent;
+  color: #542B35;
+}
+
+.rsvp-wishes:hover {
+  background: #542B35;
+  color: #F5F0E8;
+}
+
+@media (max-width: 600px) {
+  .rsvp-buttons {
+    flex-direction: column;
+  }
+
+  .rsvp-button {
+    width: 220px;
+    text-align: center;
+  }
+}
