@@ -457,7 +457,7 @@ function App() {
                 <h3>
                   Mr. & Mrs.
                   <br />
-                  Nisar Saquafi
+                  Nizar Saquafi
                 </h3>
               </div>
             </div>
