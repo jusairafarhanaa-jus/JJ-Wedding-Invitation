@@ -418,7 +418,7 @@ function App() {
               invite you to celebrate the joy of their union.
             </p>
 
-            <p className="reception-heading">THE WEDDING RECEPTION</p>
+            <p className="reception-heading">THE NIKKAH RECEPTION</p>
 
             <p className="hero-date">10 · 01 · 2027</p>
 
