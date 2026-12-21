@@ -492,6 +492,7 @@ function App() {
             </p>
           </section>
 
+          
           {/* EVENT DETAILS */}
           <section className="details section">
             <FloralCorner className="details-floral details-floral-left" />
@@ -527,10 +528,20 @@ function App() {
               <div className="detail-card">
                 <span className="detail-icon">✧</span>
                 <p className="detail-label">LOCATION</p>
-                <h3>Details to be announced</h3>
+                <h3>Find us here</h3>
+
+                <a
+                  className="location-button"
+                  href="https://maps.app.goo.gl/EVhrjcWP8ohKKMGr6"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Location ↗
+                </a>
               </div>
             </div>
           </section>
+
 
           {/* COUNTDOWN */}
           <section className="countdown-section section">

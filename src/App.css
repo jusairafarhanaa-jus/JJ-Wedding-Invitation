@@ -1785,3 +1785,24 @@ button {
     text-align: center;
   }
 }
+
+/* GOOGLE MAPS LOCATION BUTTON */
+
+.location-button {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 11px 24px;
+  background: #542B35;
+  color: #F5F0E8;
+  border: 1px solid #542B35;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.location-button:hover {
+  background: transparent;
+  color: #542B35;
+}
