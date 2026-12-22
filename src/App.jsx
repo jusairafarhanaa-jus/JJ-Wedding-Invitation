@@ -489,7 +489,7 @@ function App() {
                 <h3>
                   Mr. & Mrs.
                   <br />
-                  Nizar Saqaufi
+                  Nizar Saquafi
                 </h3>
               </div>
 
@@ -572,7 +572,7 @@ function App() {
               <div className="detail-card">
                 <span className="detail-icon">◷</span>
                 <p className="detail-label">TIME</p>
-                <h3>Following Zuhr Prayer</h3>
+                <h3>Following Duhr Prayer</h3>
               </div>
 
               <div className="detail-card">
