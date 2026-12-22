@@ -122,7 +122,7 @@ function FlowerIntro({ onContinue, isLeaving }) {
   return (
     <section className={`flower-intro ${isLeaving ? "flower-intro-leaving" : ""}`}>
       <div className="flower-intro-content">
-        <p className="flower-intro-top">A LITTLE SOMETHING FOR YOU</p>
+        <p className="flower-intro-top">With Love, just for you!</p>
 
         <div className="opening-flower">
           <svg viewBox="0 0 300 300" className="opening-flower-svg">
@@ -172,7 +172,7 @@ function FlowerIntro({ onContinue, isLeaving }) {
 
         <div className="flower-intro-line"></div>
 
-        <p className="flower-intro-names">Junaid & Jumana Zahra</p>
+        <p className="flower-intro-names">Jumana Zahra & Junaid</p>
 
         <button className="flower-continue" onClick={onContinue}>
           Continue <span>→</span>
@@ -215,14 +215,14 @@ function BackToTopButton() {
 /* RSVP SECTION */
 
 function RSVPSection() {
-  const phoneNumber = "917510461126";
+  const phoneNumber = "917510524175";
 
   const attendanceMessage = encodeURIComponent(
-    "Assalamu Alaikum! I would like to confirm my attendance at the wedding reception of Junaid and Jumana Zahra on 10 January 2027."
+    "Assalamu Alaikum! I would like to confirm my attendance at the wedding reception of Jumana Zahra & Junaid on 10 January 2027."
   );
 
   const wishesMessage = encodeURIComponent(
-    "Assalamu Alaikum! Sending my heartfelt wishes and duas to Junaid and Jumana Zahra. May Allah bless their journey together."
+    "Assalamu Alaikum! Sending my heartfelt wishes and duas to Jumana Zahra & Junaid. May Allah bless their journey together."
   );
 
   return (
@@ -364,7 +364,7 @@ function App() {
             <h1 className="initials">J & J</h1>
 
             <p className="opening-names">
-              Junaid <span>&</span> Jumana Zahra
+              Jumana Zahra <span>&</span> Junaid
             </p>
 
             <div className="gold-line"></div>
@@ -402,13 +402,13 @@ function App() {
             <p className="small-heading">WITH THE BLESSINGS OF ALLAH</p>
 
             <p className="arabic-names">
-              جنيد & جمانة زهرة
+              جمانة زهرة & جنيد
             </p>
 
             <h1>
-              Junaid
-              <span>&</span>
               Jumana Zahra
+              <span>&</span>
+              Junaid
             </h1>
 
             <div className="gold-line"></div>
@@ -440,11 +440,11 @@ function App() {
 
             <div className="family-grid">
               <div className="family-card">
-                <p className="family-label">GROOM'S FAMILY</p>
+                <p className="family-label">BRIDE'S FAMILY</p>
                 <h3>
                   Mr. & Mrs.
                   <br />
-                  Ubaid Saquafi
+                  Nizar Saqaufi
                 </h3>
               </div>
 
@@ -453,11 +453,11 @@ function App() {
               </div>
 
               <div className="family-card">
-                <p className="family-label">BRIDE'S FAMILY</p>
+                <p className="family-label">GROOM'S FAMILY</p>
                 <h3>
                   Mr. & Mrs.
                   <br />
-                  Nizar Saquafi
+                  Ubaid Saquafi
                 </h3>
               </div>
             </div>
@@ -492,7 +492,6 @@ function App() {
             </p>
           </section>
 
-          
           {/* EVENT DETAILS */}
           <section className="details section">
             <FloralCorner className="details-floral details-floral-left" />
@@ -502,7 +501,7 @@ function App() {
               <FloralEmblem />
             </div>
 
-            <p className="small-heading">WE WOULD LOVE TO SEE YOU</p>
+            <p className="small-heading">YOUR PRESENCE WOULD MEAN SO MUCH!</p>
 
             <h2>The Celebration</h2>
 
@@ -510,13 +509,13 @@ function App() {
               <div className="detail-card">
                 <span className="detail-icon">✧</span>
                 <p className="detail-label">DATE</p>
-                <h3>Sunday, 10 January 2027</h3>
+                <h3>Sunday 10 January, 2027</h3>
               </div>
 
               <div className="detail-card">
                 <span className="detail-icon">◷</span>
                 <p className="detail-label">TIME</p>
-                <h3>To be announced</h3>
+                <h3>Following Zuhr Prayer</h3>
               </div>
 
               <div className="detail-card">
@@ -528,7 +527,8 @@ function App() {
               <div className="detail-card">
                 <span className="detail-icon">✧</span>
                 <p className="detail-label">LOCATION</p>
-                <h3>Find us here</h3>
+                <h3>Find Us Here!</h3>
+            
 
                 <a
                   className="location-button"
@@ -539,9 +539,27 @@ function App() {
                   View Location ↗
                 </a>
               </div>
+
+              {/* NEW CONTACT CARD */}
+              <div className="detail-card">
+                <span className="detail-icon">☎</span>
+                <p className="detail-label">CONTACT</p>
+
+                <h3>
+                  <a
+                    href="tel:+917510524175"
+                    className="contact-number"
+                  >
+                    +91 75105 24175
+                  </a>
+                </h3>
+
+                <p className="contact-description">
+                  Feel free to reach out!
+                </p>
+              </div>
             </div>
           </section>
-
 
           {/* COUNTDOWN */}
           <section className="countdown-section section">

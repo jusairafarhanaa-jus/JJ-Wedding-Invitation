@@ -1806,3 +1806,37 @@ button {
   background: transparent;
   color: #542B35;
 }
+
+/* CONTACT CARD */
+
+.contact-number {
+  color: #542B35;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-number:hover {
+  color: #A38B70;
+}
+
+.contact-description {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #897A75;
+  letter-spacing: 0.5px;
+}
+/* CENTER CONTACT CARD */
+
+.detail-card:has(.contact-number) {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-card:last-child {
+  grid-column: 1 / -1;
+  width: calc((100% - 30px) / 2);
+  justify-self: center;
+}
