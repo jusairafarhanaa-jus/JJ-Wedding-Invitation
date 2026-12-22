@@ -6,6 +6,7 @@ const petalAngles = Array.from({ length: 10 }, (_, index) => index * 36);
 
 const seedDots = Array.from({ length: 16 }, (_, index) => {
   const angle = (index / 16) * Math.PI * 2;
+
   return {
     cx: Math.cos(angle) * 11,
     cy: Math.sin(angle) * 11,
@@ -72,24 +73,59 @@ function FloralCorner({ className = "", reverse = false, tone = "gold" }) {
       aria-hidden="true"
       focusable="false"
     >
-      <path className="floral-stem" d="M8 273C57 236 84 199 113 154C142 108 176 69 271 11" />
-      <path className="floral-stem" d="M63 231C40 213 25 189 18 158M137 124C131 98 140 74 159 52M203 74C210 52 228 33 252 22" />
-      <path className="floral-leaf" d="M41 249C15 226 13 196 28 173C54 189 61 219 41 249Z" />
+      <path
+        className="floral-stem"
+        d="M8 273C57 236 84 199 113 154C142 108 176 69 271 11"
+      />
+      <path
+        className="floral-stem"
+        d="M63 231C40 213 25 189 18 158M137 124C131 98 140 74 159 52M203 74C210 52 228 33 252 22"
+      />
+
+      <path
+        className="floral-leaf"
+        d="M41 249C15 226 13 196 28 173C54 189 61 219 41 249Z"
+      />
       <path className="leaf-vein" d="M22 182C30 207 37 227 41 249" />
-      <path className="floral-leaf" d="M54 227C82 232 105 219 118 196C91 187 69 199 54 227Z" />
+
+      <path
+        className="floral-leaf"
+        d="M54 227C82 232 105 219 118 196C91 187 69 199 54 227Z"
+      />
       <path className="leaf-vein" d="M111 199C88 210 70 219 54 227" />
-      <path className="floral-leaf" d="M96 181C72 159 70 130 82 106C109 124 115 154 96 181Z" />
+
+      <path
+        className="floral-leaf"
+        d="M96 181C72 159 70 130 82 106C109 124 115 154 96 181Z"
+      />
       <path className="leaf-vein" d="M82 112C89 137 93 159 96 181" />
-      <path className="floral-leaf" d="M114 159C141 164 163 151 176 129C149 121 128 133 114 159Z" />
+
+      <path
+        className="floral-leaf"
+        d="M114 159C141 164 163 151 176 129C149 121 128 133 114 159Z"
+      />
       <path className="leaf-vein" d="M169 132C150 144 132 153 114 159" />
-      <path className="floral-leaf" d="M151 111C129 91 127 64 139 42C164 59 170 87 151 111Z" />
+
+      <path
+        className="floral-leaf"
+        d="M151 111C129 91 127 64 139 42C164 59 170 87 151 111Z"
+      />
       <path className="leaf-vein" d="M140 47C146 70 149 91 151 111" />
-      <path className="floral-leaf" d="M174 87C199 91 220 79 232 58C207 50 187 62 174 87Z" />
+
+      <path
+        className="floral-leaf"
+        d="M174 87C199 91 220 79 232 58C207 50 187 62 174 87Z"
+      />
       <path className="leaf-vein" d="M226 61C207 72 190 81 174 87" />
 
       <FloralBloom className="floral-bloom-wine" x={59} y={218} scale={0.9} />
       <FloralBloom className="floral-bloom-blush" x={157} y={130} scale={0.68} />
-      <FloralBloom className="floral-bloom-wine floral-bloom-small" x={236} y={44} scale={0.38} />
+      <FloralBloom
+        className="floral-bloom-wine floral-bloom-small"
+        x={236}
+        y={44}
+        scale={0.38}
+      />
 
       <g className="floral-buds">
         <circle cx="18" cy="158" r="4" />
@@ -120,7 +156,9 @@ function FloralEmblem({ className = "" }) {
 
 function FlowerIntro({ onContinue, isLeaving }) {
   return (
-    <section className={`flower-intro ${isLeaving ? "flower-intro-leaving" : ""}`}>
+    <section
+      className={`flower-intro ${isLeaving ? "flower-intro-leaving" : ""}`}
+    >
       <div className="flower-intro-content">
         <p className="flower-intro-top">With Love, just for you!</p>
 
@@ -232,8 +270,8 @@ function RSVPSection() {
       <h2>Will You Join Us?</h2>
 
       <p className="rsvp-description">
-        Your presence would mean so much to us.
-        Kindly let us know if you can join the celebration.
+        Your presence would mean so much to us. Kindly let us know if you can
+        join the celebration.
       </p>
 
       <div className="rsvp-buttons">
@@ -281,26 +319,26 @@ function App() {
 
     setIsTransitioning(true);
 
-    setTimeout(() => {
+    window.setTimeout(() => {
       setIntroComplete(true);
     }, 700);
   };
 
-  // OPEN INVITATION AND START MUSIC
   const handleOpenInvitation = async () => {
     setOpened(true);
 
-    if (audioRef.current) {
-      try {
-        await audioRef.current.play();
-        setIsPlaying(true);
-      } catch (error) {
-        console.log("Autoplay was blocked. Use the music button.");
-      }
+    if (!audioRef.current) return;
+
+    try {
+      await audioRef.current.play();
+      setIsPlaying(true);
+    } catch {
+      console.log("Autoplay was blocked. Use the music button.");
     }
   };
 
-  // COUNTDOWN
+  /* COUNTDOWN */
+
   useEffect(() => {
     const targetDate = new Date("2027-01-10T00:00:00+05:30");
 
@@ -327,14 +365,13 @@ function App() {
 
     updateCountdown();
 
-    const timer = setInterval(updateCountdown, 1000);
+    const timer = window.setInterval(updateCountdown, 1000);
 
-    return () => clearInterval(timer);
+    return () => window.clearInterval(timer);
   }, []);
 
   return (
     <main className="website">
-      {/* AUDIO */}
       <audio
         ref={audioRef}
         src="/invitation-music.mp3"
@@ -350,10 +387,14 @@ function App() {
         />
       ) : !opened ? (
         /* OPENING COVER */
+
         <section className="opening">
           <div className="envelope">
             <FloralCorner className="envelope-floral envelope-floral-top" />
-            <FloralCorner className="envelope-floral envelope-floral-bottom" reverse />
+            <FloralCorner
+              className="envelope-floral envelope-floral-bottom"
+              reverse
+            />
 
             <p className="bismillah">
               بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
@@ -369,29 +410,27 @@ function App() {
 
             <div className="gold-line"></div>
 
-            <p className="opening-message">
-              Together with our families
-            </p>
+            <p className="opening-message">Together with our families</p>
 
-            <button
-              className="open-button"
-              onClick={handleOpenInvitation}
-            >
+            <button className="open-button" onClick={handleOpenInvitation}>
               Open Invitation <span>✧</span>
             </button>
 
-            <p className="tap-text">
-              A special celebration awaits
-            </p>
+            <p className="tap-text">A special celebration awaits</p>
           </div>
         </section>
       ) : (
         /* MAIN INVITATION */
+
         <div className="invitation">
-          {/* HERO SECTION */}
+          {/* HERO */}
+
           <section className="hero">
             <FloralCorner className="hero-floral hero-floral-left" />
-            <FloralCorner className="hero-floral hero-floral-right" reverse />
+            <FloralCorner
+              className="hero-floral hero-floral-right"
+              reverse
+            />
 
             <div className="hero-ornament">✧</div>
 
@@ -401,9 +440,7 @@ function App() {
 
             <p className="small-heading">WITH THE BLESSINGS OF ALLAH</p>
 
-            <p className="arabic-names">
-              جمانة زهرة & جنيد
-            </p>
+            <p className="arabic-names">جمانة زهرة & جنيد</p>
 
             <h1>
               Jumana Zahra
@@ -414,8 +451,8 @@ function App() {
             <div className="gold-line"></div>
 
             <p className="hero-description">
-              Together with their families, we warmly
-              invite you to celebrate the joy of their union.
+              Together with their families, we warmly invite you to celebrate
+              the joy of their union.
             </p>
 
             <p className="reception-heading">THE NIKKAH RECEPTION</p>
@@ -429,10 +466,18 @@ function App() {
             </div>
           </section>
 
-          {/* FAMILY SECTION */}
+          {/* FAMILY */}
+
           <section className="families section">
-            <FloralCorner className="section-floral section-floral-left" tone="sage" />
-            <FloralCorner className="section-floral section-floral-right" reverse tone="sage" />
+            <FloralCorner
+              className="section-floral section-floral-left"
+              tone="sage"
+            />
+            <FloralCorner
+              className="section-floral section-floral-right"
+              reverse
+              tone="sage"
+            />
 
             <p className="small-heading">WITH LOVE AND BLESSINGS</p>
 
@@ -463,10 +508,18 @@ function App() {
             </div>
           </section>
 
-          {/* DATE SECTION */}
+          {/* DATE */}
+
           <section className="date-section section">
-            <FloralCorner className="date-floral date-floral-left" tone="cream" />
-            <FloralCorner className="date-floral date-floral-right" reverse tone="cream" />
+            <FloralCorner
+              className="date-floral date-floral-left"
+              tone="cream"
+            />
+            <FloralCorner
+              className="date-floral date-floral-right"
+              reverse
+              tone="cream"
+            />
 
             <div className="botanical-divider" aria-hidden="true">
               <span></span>
@@ -493,11 +546,15 @@ function App() {
           </section>
 
           {/* EVENT DETAILS */}
+
           <section className="details section">
             <FloralCorner className="details-floral details-floral-left" />
-            <FloralCorner className="details-floral details-floral-right" reverse />
+            <FloralCorner
+              className="details-floral details-floral-right"
+              reverse
+            />
 
-            <div className="floral-crown" aria-hidden="true">
+            <div className="floral-crown">
               <FloralEmblem />
             </div>
 
@@ -528,7 +585,6 @@ function App() {
                 <span className="detail-icon">✧</span>
                 <p className="detail-label">LOCATION</p>
                 <h3>Find Us Here!</h3>
-            
 
                 <a
                   className="location-button"
@@ -540,16 +596,12 @@ function App() {
                 </a>
               </div>
 
-              {/* NEW CONTACT CARD */}
-              <div className="detail-card">
+              <div className="detail-card contact-card">
                 <span className="detail-icon">☎</span>
                 <p className="detail-label">CONTACT</p>
 
                 <h3>
-                  <a
-                    href="tel:+917510524175"
-                    className="contact-number"
-                  >
+                  <a href="tel:+917510524175" className="contact-number">
                     +91 75105 24175
                   </a>
                 </h3>
@@ -562,9 +614,15 @@ function App() {
           </section>
 
           {/* COUNTDOWN */}
+
           <section className="countdown-section section">
-            <FloralCorner className="countdown-floral countdown-floral-left" />
-            <FloralCorner className="countdown-floral countdown-floral-right" reverse />
+            <FloralCorner
+              className="countdown-floral countdown-floral-left"
+            />
+            <FloralCorner
+              className="countdown-floral countdown-floral-right"
+              reverse
+            />
 
             <p className="small-heading">THE MOMENT IS APPROACHING</p>
 
@@ -585,40 +643,53 @@ function App() {
           </section>
 
           {/* RSVP */}
+
           <RSVPSection />
 
-          {/* CLOSING SECTION */}
+          {/* FOOTER */}
+
           <footer className="footer">
-            <FloralCorner className="footer-floral footer-floral-left" tone="cream" />
-            <FloralCorner className="footer-floral footer-floral-right" reverse tone="cream" />
+            <FloralCorner
+              className="footer-floral footer-floral-left"
+              tone="cream"
+            />
+            <FloralCorner
+              className="footer-floral footer-floral-right"
+              reverse
+              tone="cream"
+            />
 
-            <p className="small-heading">WITH LOVE</p>
+            <div className="footer-content">
+              <p className="small-heading">WITH LOVE</p>
 
-            <h2>J & J</h2>
+              <h2>J & J</h2>
 
-            <p className="footer-description">
-              Your presence and duas will make
-              our celebration even more special.
-            </p>
+              <p className="footer-description">
+                Your presence and duas will make our celebration even more
+                special.
+              </p>
 
-            <div className="gold-line"></div>
+              <div className="gold-line"></div>
 
-            <p className="dua">
-              بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
-              وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-            </p>
+              <p className="dua">
+                بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
+                وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+              </p>
 
-            <p className="footer-date">10 · 01 · 2027</p>
+              <p className="footer-date">10 · 01 · 2027</p>
 
-            <p className="copyright">MADE WITH LOVE · J & J</p>
+              <p className="copyright">MADE WITH LOVE · J & J</p>
+            </div>
           </footer>
 
           {/* MUSIC BUTTON */}
+
           <button
             className="music-button"
             onClick={() => {
               if (audioRef.current?.paused) {
-                audioRef.current.play()
+                audioRef.current
+                  .play()
                   .then(() => setIsPlaying(true))
                   .catch((error) => console.log(error));
               } else if (audioRef.current) {
